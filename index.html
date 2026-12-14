@@ -79,6 +79,7 @@ header p{margin:8px 0 0;max-width:50ch;font-size:17px}
 .shout{display:grid;place-items:center;text-align:center;border:3px dashed var(--ink);border-radius:18px;padding:18px;min-height:200px}
 .shout .big{font-size:clamp(24px,3.6vw,34px);color:var(--acc)}
 .shout p{margin:8px 0 0;color:var(--mute)}
+.paylink{display:inline-block;margin-top:12px;padding:12px 18px;border-radius:999px;background:var(--acc);color:#fff;font-weight:800;text-decoration:none;border:3px solid var(--ink)}
 .fx{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
 .fx button{min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:999px;background:transparent;font-weight:600}
 </style>
@@ -156,7 +157,7 @@ footer{text-align:center;padding:18px;font-size:14px;color:var(--mute)}
 <script>
 {
 // Paste a real payment link here (e.g. Stripe Payment Link, Ko-fi, Buy Me a Coffee). Empty = demo mode.
-const PAY_URL = '';
+const PAY_URL = 'https://ko-fi.com/tankujjazdi';
 // Switch to true when you want to reveal the project.
 const REVEAL = false;
 const AMTS = [1,5,10,20];
@@ -383,8 +384,9 @@ $('go').addEventListener('click',()=>{
  $('msg').textContent = m; $('sub').textContent = `${s} (+${a} €)`;
  horn(); turbo(); confetti(Math.min(200,90+a*4)); render();
  if(PAY_URL){
-  const l = document.createElement('a'); l.href = PAY_URL+(PAY_URL.includes('?')?'&':'?')+'amount='+a; l.target='_blank'; l.rel='noopener';
-  l.textContent = t.pay; $('sub').append(' ', l);
+  const l = document.createElement('a'); l.href = PAY_URL; l.target='_blank'; l.rel='noopener'; l.className='paylink';
+  l.textContent = t.pay+' ('+a+' €) →'; $('sub').after(l);
+  document.querySelectorAll('.paylink').forEach((x,i,all)=>{if(x!==l) x.remove()});
  }
 });
 $('horn').addEventListener('click',horn);
