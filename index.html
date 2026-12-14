@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fuel up and drive smart</title>
+<meta name="claude:search" content=""Tankuj a jazdi s rozumom" (Fuel up and drive smart): a crazy multilingual donation page for a secret project, in English, Slovak, Czech, German, Spanish, French and Arabic. Every contribution is fuel that gives a little car driving around a winding road a turbo boost, with confetti, a horn and screen shake. Yellow road-sign style, demo mode without real payments, and the total raised is never shown. Similar to a crowdfunding or tip jar page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Cairo:wght@400;700;900&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd400,#16140a);--ink:light-dark(#111,#fff6c7);--card:light-dark(#fff,#24210f);--acc:#ff2d75;--road:light-dark(#1b1b1b,#0b0a05);--line:#ffd400;--mute:light-dark(#3d3a2a,#c9c19a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Bungee,Impact,sans-serif;line-height:1.05;margin:0;font-weight:400}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.shake{animation:sh .45s}
+@keyframes sh{20%{transform:translate(-8px,4px) rotate(-1deg)}40%{transform:translate(7px,-5px) rotate(1deg)}60%{transform:translate(-5px,-3px)}80%{transform:translate(4px,5px)}}
+html[lang=ar] body,html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] .big,html[lang=ar] .go{font-family:Cairo,system-ui,sans-serif;font-weight:900}
+html[lang=ar] body{font-weight:400}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--ink);color:var(--bg)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-block:8px}
+.demo{font-size:14px;font-weight:600}
+.langs{display:flex;flex-wrap:wrap;gap:6px}
+.langs button{min-height:36px;min-width:44px;padding:0 10px;border:2px solid var(--bg);border-radius:999px;background:transparent;font-weight:800;font-size:14px}
+.langs button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+header .wrap{padding-top:26px}
+header h1{font-size:clamp(34px,6.4vw,64px);max-width:14ch}
+header p{margin:8px 0 0;max-width:50ch;font-size:17px}
+.roadbox{margin-top:14px}
+#road{width:100%;height:auto;display:block}
+</style>
+<div class="top"><div class="wrap">
+<div class="demo" id="demo" data-i="demo">Demo: payments aren't connected yet, clicking only simulates a contribution.</div>
+<nav class="langs" id="langs" aria-label="Language"></nav>
+</div></div>
+<header>
+<div class="wrap">
+<h1 data-i="title">Fuel up and drive smart</h1>
+<p data-i="lead">Every euro is fuel, and every contribution gives the car a turbo boost. The money goes to the stops below. What we're building stays secret for now.</p>
+</div>
+<div class="wrap roadbox">
+<svg id="road" viewBox="0 0 1000 330" role="img" aria-label="Road with a car and stops">
+<path id="rp" d="M30 270 C160 270 170 90 300 110 S430 290 560 230 S690 40 820 80 S930 220 975 150" fill="none" stroke="var(--road)" stroke-width="46" stroke-linecap="round"/>
+<path d="M30 270 C160 270 170 90 300 110 S430 290 560 230 S690 40 820 80 S930 220 975 150" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="16 14"/>
+<g id="stops"></g>
+<g id="car">
+<g id="flame" opacity="0"><path d="M-34 -4 L-62 0 L-34 4 Z" fill="#ff8a00"/><path d="M-34 -2 L-50 0 L-34 2 Z" fill="#ffe14d"/></g>
+<rect x="-30" y="-14" width="60" height="22" rx="7" fill="var(--acc)" stroke="#111" stroke-width="3"/>
+<path d="M-14 -14 L-6 -26 H14 L22 -14 Z" fill="#9be7ff" stroke="#111" stroke-width="3"/>
+<circle cx="-16" cy="10" r="7" fill="#111"/><circle cx="16" cy="10" r="7" fill="#111"/>
+<circle cx="27" cy="-5" r="3" fill="#fff8a0"/>
+</g>
+</svg>
+</div>
+</header>
+
+<style>
+.give{padding:34px 0 10px}
+.panel{background:var(--card);border:3px solid var(--ink);border-radius:22px;padding:22px;box-shadow:8px 8px 0 var(--ink);display:grid;gap:18px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+@media(max-width:760px){.panel{grid-template-columns:minmax(0,1fr)}}
+.give h2{font-size:clamp(26px,4vw,36px)}
+.amts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.amts button{min-height:64px;border:3px solid var(--ink);border-radius:14px;background:var(--bg);font-family:Bungee,sans-serif;font-size:20px;transition:transform .1s}
+.amts button:hover{transform:translateY(-3px) rotate(-2deg)}
+.amts button[aria-pressed=true]{background:var(--acc);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.row input{flex:1 1 140px;min-height:48px;font-size:16px;border:3px solid var(--ink);border-radius:12px;padding:0 12px;background:var(--card)}
+.go{width:100%;margin-top:14px;min-height:64px;border:3px solid var(--ink);border-radius:16px;background:var(--acc);color:#fff;font-family:Bungee,sans-serif;font-size:clamp(20px,3vw,28px);box-shadow:5px 5px 0 var(--ink)}
+.go:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+.shout{display:grid;place-items:center;text-align:center;border:3px dashed var(--ink);border-radius:18px;padding:18px;min-height:200px}
+.shout .big{font-size:clamp(24px,3.6vw,34px);color:var(--acc)}
+.shout p{margin:8px 0 0;color:var(--mute)}
+.fx{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.fx button{min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:999px;background:transparent;font-weight:600}
+</style>
+<section class="give">
+<div class="wrap">
+<div class="panel">
+<div>
+<h2 data-i="q">How much will you fuel?</h2>
+<div class="amts" id="amts"></div>
+<div class="row">
+<input id="custom" type="number" min="1" inputmode="decimal" data-p="custom" placeholder="Custom amount €">
+<input id="nick" maxlength="24" data-p="nick" placeholder="Nickname (optional)">
+</div>
+<button class="go" id="go" data-i="go">Full throttle!</button>
+</div>
+<div class="shout" aria-live="polite">
+<div>
+<div class="big" id="msg" data-i="cold">Engine is cold</div>
+<p id="sub" data-i="coldSub">The first euro starts it.</p>
+<div class="fx"><button id="horn" data-i="horn">Honk</button><button id="turbo" data-i="turboBtn">Turbo for free</button></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.goals{padding:40px 0}
+.goals h2,.feed h2{font-size:clamp(26px,4vw,36px);margin-bottom:16px}
+.gl{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.g{background:var(--card);border:3px solid var(--ink);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;align-items:center}
+.g .n{font-family:Bungee,sans-serif;font-size:24px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:3px solid var(--ink)}
+.g b{font-size:17px}.g span{color:var(--mute);font-size:14px;display:block}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+</style>
+<section class="goals">
+<div class="wrap">
+<h2 data-i="stops">Stops on the road</h2>
+<div class="gl" id="gl"></div>
+<p class="note" data-i="note1">The goals are samples for now. Only the organizer sees how much has been raised.</p>
+</div>
+</section>
+
+<style>
+.feed{background:var(--ink);color:var(--bg);padding:40px 0}
+.feed ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.feed li{border:2px solid var(--bg);border-radius:14px;padding:12px 14px}
+.feed li b{font-family:Bungee,sans-serif;font-size:18px;display:block;overflow-wrap:anywhere}
+.feed .note{color:inherit;opacity:.75}
+.secret{padding:40px 0 60px;text-align:center}
+.secret .big{font-size:clamp(30px,5vw,48px)}
+.box{margin:18px auto 0;max-width:560px;border:3px solid var(--ink);border-radius:18px;padding:20px;background:var(--card);font-size:17px}
+.box.lock{filter:blur(6px);user-select:none}
+footer{text-align:center;padding:18px;font-size:14px;color:var(--mute)}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:9;width:100%;height:100%}
+</style>
+<section class="feed">
+<div class="wrap">
+<h2 data-i="feedH">Who already fueled up</h2>
+<ul id="fd"></ul>
+<p class="note" data-i="note2">The first entries are samples. Your contributions are remembered only in your browser.</p>
+</div>
+</section>
+
+<section class="secret">
+<div class="wrap">
+<div class="big" data-i="secretH">What's behind the curtain?</div>
+<p data-i="secretP">We'll reveal it when the time is right.</p>
+<div class="box lock" id="box" data-i="box">The secret project is … (your reveal goes here)</div>
+</div>
+</section>
+<footer data-i="footer">Thanks to everyone who chipped in even a single euro.</footer>
+<canvas id="cf"></canvas>
+
+<script>
+{
+// Paste a real payment link here (e.g. Stripe Payment Link, Ko-fi, Buy Me a Coffee). Empty = demo mode.
+const PAY_URL = '';
+// Switch to true when you want to reveal the project.
+const REVEAL = false;
+const AMTS = [1,5,10,20];
+
+const T = {
+en:{name:'EN',
+ demo:"Demo: payments aren't connected yet, clicking only simulates a contribution.",
+ demoPay:'After clicking, a secure payment page opens.',
+ title:'Fuel up and drive smart',
+ lead:"Every euro is fuel, and every contribution gives the car a turbo boost. The money goes to the stops below. What we're building stays secret for now.",
+ q:'How much will you fuel?',custom:'Custom amount €',nick:'Nickname (optional)',go:'Full throttle!',
+ cold:'Engine is cold',coldSub:'The first euro starts it.',horn:'Honk',turboBtn:'Turbo for free',
+ turboMsg:'Illusion of speed',turboSub:"Without fuel you won't get far.",
+ stops:'Stops on the road',note1:'The goals are samples for now. Only the organizer sees how much has been raised.',
+ feedH:'Who already fueled up',fueled:'fueled up',note2:'The first entries are samples. Your contributions are remembered only in your browser.',
+ secretH:"What's behind the curtain?",secretP:"We'll reveal it when the time is right.",box:'The secret project is … (your reveal goes here)',
+ footer:'Thanks to everyone who chipped in even a single euro.',anon:'Anonymous hero',pay:'Complete payment',road:'Road with a car and stops',
+ goals:[['Domain & website','Address and hosting for the first year'],['Developer account','One-time publishing fee'],['Servers & services','Running costs for a whole year'],['Test device','A second phone for testing'],['The big reveal',"Finish! We'll show what we're building"]],
+ shouts:[['Vrrrroom!','The engine roared with joy.'],['Turbo!','The tires are smoking.'],['Fueling up!','The fuel needle is rising.'],['Into the bend!','No braking, of course.'],['Woohoo!','Your euro just overtook a truck.'],['New legend!','The pump attendant salutes you.']]},
+sk:{name:'SK',
+ demo:'Ukážka: platby zatiaľ nie sú zapojené, kliknutie príspevok len odsimuluje.',
+ demoPay:'Po kliknutí sa otvorí bezpečná platobná stránka.',
+ title:'Tankuj a jazdi s rozumom',
+ lead:'Každé euro je palivo a každý príspevok pridá autíčku turbo. Peniaze idú na zastávky nižšie. Čo vlastne staviame, prezradíme neskôr.',
+ q:'Koľko natankuješ?',custom:'Vlastná suma €',nick:'Prezývka (nepovinné)',go:'Plný plyn!',
+ cold:'Motor je studený',coldSub:'Prvé euro ho naštartuje.',horn:'Zatrúbiť',turboBtn:'Turbo bez platenia',
+ turboMsg:'Ilúzia rýchlosti',turboSub:'Bez paliva ďaleko nezájdeš.',
+ stops:'Zastávky na ceste',note1:'Ciele sú zatiaľ ukážkové. Koľko sa vyzbieralo, vidí len organizátor.',
+ feedH:'Kto už tankoval',fueled:'natankoval',note2:'Prvé záznamy sú ukážkové. Tvoje príspevky sa pamätajú len v tvojom prehliadači.',
+ secretH:'Čo je za oponou?',secretP:'Odhalíme to, keď príde správny čas.',box:'Tajný projekt je … (sem doplníš odhalenie)',
+ footer:'Ďakujeme každému, kto prihodil čo i len euro.',anon:'Anonymný hrdina',pay:'Dokončiť platbu',road:'Cesta s autíčkom a zastávkami',
+ goals:[['Doména a web','Adresa a hosting na prvý rok'],['Vývojársky účet','Jednorazový poplatok za zverejnenie'],['Servery a služby','Prevádzka na celý rok'],['Testovacie zariadenie','Druhý telefón na skúšanie'],['Veľké odhalenie','Cieľ! Zverejníme, čo staviame']],
+ shouts:[['Vrrrrrm!','Motor zavrčal od radosti.'],['Turbo!','Pneumatiky dymia.'],['Tankujem!','Ručička paliva ide hore.'],['Do zákruty!','Bez brzdenia, samozrejme.'],['Jupí!','Tvoje euro práve predbehlo kamión.'],['Nová legenda!','Pumpár ti salutuje.']]},
+cs:{name:'CZ',
+ demo:'Ukázka: platby zatím nejsou zapojené, kliknutí příspěvek jen nasimuluje.',
+ demoPay:'Po kliknutí se otevře bezpečná platební stránka.',
+ title:'Tankuj a jezdi s rozumem',
+ lead:'Každé euro je palivo a každý příspěvek dodá autíčku turbo. Peníze jdou na zastávky níže. Co vlastně stavíme, prozradíme později.',
+ q:'Kolik natankuješ?',custom:'Vlastní částka €',nick:'Přezdívka (nepovinné)',go:'Plný plyn!',
+ cold:'Motor je studený',coldSub:'První euro ho nastartuje.',horn:'Zatroubit',turboBtn:'Turbo zadarmo',
+ turboMsg:'Iluze rychlosti',turboSub:'Bez paliva daleko nedojedeš.',
+ stops:'Zastávky na cestě',note1:'Cíle jsou zatím ukázkové. Kolik se vybralo, vidí jen organizátor.',
+ feedH:'Kdo už tankoval',fueled:'natankoval',note2:'První záznamy jsou ukázkové. Tvoje příspěvky si pamatuje jen tvůj prohlížeč.',
+ secretH:'Co je za oponou?',secretP:'Odhalíme to, až přijde správný čas.',box:'Tajný projekt je … (sem doplníš odhalení)',
+ footer:'Díky každému, kdo přihodil byť jen euro.',anon:'Anonymní hrdina',pay:'Dokončit platbu',road:'Cesta s autíčkem a zastávkami',
+ goals:[['Doména a web','Adresa a hosting na první rok'],['Vývojářský účet','Jednorázový poplatek za zveřejnění'],['Servery a služby','Provoz na celý rok'],['Testovací zařízení','Druhý telefon na zkoušení'],['Velké odhalení','Cíl! Ukážeme, co stavíme']],
+ shouts:[['Vrrrrrm!','Motor zavrčel radostí.'],['Turbo!','Pneumatiky se kouří.'],['Tankuju!','Ručička paliva jde nahoru.'],['Do zatáčky!','Bez brzdění, samozřejmě.'],['Jupí!','Tvoje euro právě předjelo kamion.'],['Nová legenda!','Pumpař ti salutuje.']]},
+de:{name:'DE',
+ demo:'Demo: Zahlungen sind noch nicht verbunden, ein Klick simuliert den Beitrag nur.',
+ demoPay:'Nach dem Klick öffnet sich eine sichere Zahlungsseite.',
+ title:'Tank auf und fahr mit Verstand',
+ lead:'Jeder Euro ist Treibstoff, und jeder Beitrag gibt dem Auto einen Turbo. Das Geld geht an die Stationen unten. Was wir bauen, verraten wir später.',
+ q:'Wie viel tankst du?',custom:'Eigener Betrag €',nick:'Spitzname (optional)',go:'Vollgas!',
+ cold:'Der Motor ist kalt',coldSub:'Der erste Euro startet ihn.',horn:'Hupen',turboBtn:'Turbo gratis',
+ turboMsg:'Illusion von Tempo',turboSub:'Ohne Sprit kommst du nicht weit.',
+ stops:'Stationen unterwegs',note1:'Die Ziele sind vorerst Beispiele. Wie viel gesammelt wurde, sieht nur der Organisator.',
+ feedH:'Wer schon getankt hat',fueled:'hat getankt',note2:'Die ersten Einträge sind Beispiele. Deine Beiträge merkt sich nur dein Browser.',
+ secretH:'Was steckt dahinter?',secretP:'Wir verraten es, wenn die Zeit reif ist.',box:'Das geheime Projekt ist … (hier kommt die Enthüllung)',
+ footer:'Danke an alle, die auch nur einen Euro beigetragen haben.',anon:'Anonymer Held',pay:'Zahlung abschließen',road:'Straße mit Auto und Stationen',
+ goals:[['Domain & Website','Adresse und Hosting fürs erste Jahr'],['Entwicklerkonto','Einmalige Veröffentlichungsgebühr'],['Server & Dienste','Betrieb für ein ganzes Jahr'],['Testgerät','Ein zweites Handy zum Testen'],['Die große Enthüllung','Ziel! Wir zeigen, was wir bauen']],
+ shouts:[['Wrrrumm!','Der Motor brüllt vor Freude.'],['Turbo!','Die Reifen qualmen.'],['Volltanken!','Die Tanknadel steigt.'],['Ab in die Kurve!','Ohne Bremsen, versteht sich.'],['Juhu!','Dein Euro hat gerade einen Lkw überholt.'],['Neue Legende!','Der Tankwart salutiert dir.']]},
+es:{name:'ES',
+ demo:'Demo: los pagos aún no están conectados, el clic solo simula un aporte.',
+ demoPay:'Tras el clic se abre una página de pago segura.',
+ title:'Llena el tanque y conduce con cabeza',
+ lead:'Cada euro es combustible y cada aporte le da un turbo al coche. El dinero va a las paradas de abajo. Qué estamos construyendo lo revelaremos más adelante.',
+ q:'¿Cuánto vas a repostar?',custom:'Importe propio €',nick:'Apodo (opcional)',go:'¡A todo gas!',
+ cold:'El motor está frío',coldSub:'El primer euro lo arranca.',horn:'Tocar el claxon',turboBtn:'Turbo gratis',
+ turboMsg:'Ilusión de velocidad',turboSub:'Sin combustible no llegarás lejos.',
+ stops:'Paradas en el camino',note1:'Por ahora las metas son de ejemplo. Cuánto se ha recaudado solo lo ve el organizador.',
+ feedH:'Quién ya ha repostado',fueled:'repostó',note2:'Las primeras entradas son de ejemplo. Tus aportes solo se guardan en tu navegador.',
+ secretH:'¿Qué hay detrás del telón?',secretP:'Lo revelaremos cuando llegue el momento.',box:'El proyecto secreto es … (aquí va la revelación)',
+ footer:'Gracias a todos los que han aportado aunque sea un euro.',anon:'Héroe anónimo',pay:'Completar el pago',road:'Carretera con un coche y paradas',
+ goals:[['Dominio y web','Dirección y hosting el primer año'],['Cuenta de desarrollador','Tarifa única de publicación'],['Servidores y servicios','Funcionamiento durante un año'],['Dispositivo de prueba','Un segundo móvil para pruebas'],['La gran revelación','¡Meta! Mostraremos lo que construimos']],
+ shouts:[['¡Brrrum!','El motor ruge de alegría.'],['¡Turbo!','Los neumáticos echan humo.'],['¡Repostando!','La aguja del depósito sube.'],['¡A la curva!','Sin frenar, por supuesto.'],['¡Yuju!','Tu euro acaba de adelantar a un camión.'],['¡Nueva leyenda!','El gasolinero te saluda.']]},
+ar:{name:'عربي',amts:[10,50,100,500],
+ demo:'تجريبي: المدفوعات غير مفعّلة بعد، والنقر يحاكي المساهمة فقط.',
+ demoPay:'بعد النقر تُفتح صفحة دفع آمنة.',
+ title:'املأ الخزان وقُد بحكمة',
+ lead:'كل يورو هو وقود، وكل مساهمة تمنح السيارة دفعة تيربو. تذهب الأموال إلى المحطات أدناه. ما نبنيه سيبقى سرًّا في الوقت الحالي.',
+ q:'كم ستملأ؟',custom:'مبلغ آخر €',nick:'الاسم المستعار (اختياري)',go:'انطلق بأقصى سرعة!',
+ cold:'المحرك بارد',coldSub:'أول يورو يشغّله.',horn:'اضغط البوق',turboBtn:'تيربو مجانًا',
+ turboMsg:'وهم السرعة',turboSub:'بدون وقود لن تذهب بعيدًا.',
+ stops:'محطات على الطريق',note1:'الأهداف تجريبية حاليًا. المنظّم وحده يرى المبلغ الذي تم جمعه.',
+ feedH:'من ملأ الخزان بالفعل',fueled:'ملأ الخزان',note2:'الإدخالات الأولى أمثلة. مساهماتك تُحفظ في متصفحك فقط.',
+ secretH:'ماذا يوجد خلف الستار؟',secretP:'سنكشف عنه في الوقت المناسب.',box:'المشروع السري هو … (اكتب الكشف هنا)',
+ footer:'شكرًا لكل من ساهم ولو بيورو واحد.',anon:'بطل مجهول',pay:'إتمام الدفع',road:'طريق مع سيارة ومحطات',
+ goals:[['النطاق والموقع','العنوان والاستضافة للسنة الأولى'],['حساب المطوّر','رسوم نشر لمرة واحدة'],['الخوادم والخدمات','تكاليف التشغيل لسنة كاملة'],['جهاز الاختبار','هاتف ثانٍ للتجربة'],['الكشف الكبير','النهاية! سنعرض ما نبنيه']],
+ shouts:[['فرررووم!','زمجر المحرك من الفرح.'],['تيربو!','الإطارات تدخّن.'],['نملأ الخزان!','مؤشر الوقود يرتفع.'],['إلى المنعطف!','بدون فرامل طبعًا.'],['ياهوو!','يوروك تجاوز شاحنة للتو.'],['أسطورة جديدة!','عامل المحطة يحيّيك.']]},
+fr:{name:'FR',
+ demo:'Démo : les paiements ne sont pas encore connectés, le clic ne fait que simuler une contribution.',
+ demoPay:"Après le clic, une page de paiement sécurisée s'ouvre.",
+ title:'Fais le plein et roule malin',
+ lead:"Chaque euro est du carburant, et chaque contribution donne un coup de turbo à la voiture. L'argent va aux étapes ci-dessous. Ce que nous construisons, nous le révélerons plus tard.",
+ q:'Combien tu mets dans le réservoir ?',custom:'Montant libre €',nick:'Pseudo (facultatif)',go:'Plein gaz !',
+ cold:'Le moteur est froid',coldSub:'Le premier euro le démarre.',horn:'Klaxonner',turboBtn:'Turbo gratuit',
+ turboMsg:'Illusion de vitesse',turboSub:"Sans carburant, tu n'iras pas loin.",
+ stops:'Étapes du voyage',note1:"Les objectifs sont pour l'instant des exemples. Seul l'organisateur voit combien a été collecté.",
+ feedH:'Qui a déjà fait le plein',fueled:'a fait le plein',note2:'Les premières entrées sont des exemples. Tes contributions ne sont mémorisées que dans ton navigateur.',
+ secretH:"Qu'y a-t-il derrière le rideau ?",secretP:'Nous le révélerons le moment venu.',box:'Le projet secret est … (la révélation ici)',
+ footer:"Merci à tous ceux qui ont donné ne serait-ce qu'un euro.",anon:'Héros anonyme',pay:'Finaliser le paiement',road:'Route avec une voiture et des étapes',
+ goals:[['Domaine et site','Adresse et hébergement la première année'],['Compte développeur','Frais de publication uniques'],['Serveurs et services','Fonctionnement pendant un an'],['Appareil de test','Un deuxième téléphone pour les tests'],['La grande révélation',"Arrivée ! On montre ce qu'on construit"]],
+ shouts:[['Vrooooum !','Le moteur rugit de joie.'],['Turbo !','Les pneus fument.'],['Le plein !',"L'aiguille de la jauge monte."],['Dans le virage !','Sans freiner, évidemment.'],['Youpi !','Ton euro vient de doubler un camion.'],['Nouvelle légende !','Le pompiste te salue.']]}
+};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+// Sample entries: w=null means "Anonymous hero" in the visitor's language.
+let feed = [{w:null},{w:'Night Owl'},{w:'Road Runner'},{w:'Turbo Babička'}];
+try{const t = JSON.parse(store.get('tp_state')||'null'); if(t&&t.feed) feed = t.feed}catch(e){}
+let total = 0;
+try{total = JSON.parse(store.get('tp_state')||'{}').total||0}catch(e){}
+const save = () => store.set('tp_state',JSON.stringify({total,feed}));
+
+function pickLang(){
+ const h = location.hash.slice(1);
+ if(T[h]) return h;
+ const s = store.get('tp_lang'); if(T[s]) return s;
+ for(const l of navigator.languages||[navigator.language||'en']){const c = l.slice(0,2).toLowerCase(); if(T[c]) return c; if(c==='cz') return 'cs'}
+ return 'en';
+}
+let L = pickLang(), pick = 5;
+
+function setLang(l){
+ L = l; const t = T[l];
+ document.documentElement.lang = l;
+ document.documentElement.dir = l==='ar'?'rtl':'ltr';
+ const am = t.amts||AMTS; pick = am[1];
+ $('amts').innerHTML = am.map(a=>`<button data-a="${a}" aria-pressed="${a===pick}">${a} €</button>`).join('');
+ document.title = t.title;
+ for(const e of document.querySelectorAll('[data-i]')) if(t[e.dataset.i]) e.textContent = t[e.dataset.i];
+ for(const e of document.querySelectorAll('[data-p]')){e.placeholder = t[e.dataset.p]; e.setAttribute('aria-label',t[e.dataset.p])}
+ if(PAY_URL) $('demo').textContent = t.demoPay;
+ $('road').setAttribute('aria-label',t.road);
+ for(const b of $('langs').children) b.setAttribute('aria-pressed',b.dataset.l===l);
+ store.set('tp_lang',l);
+ render();
+}
+$('langs').innerHTML = Object.keys(T).map(k=>`<button data-l="${k}" lang="${k}">${T[k].name}</button>`).join('');
+$('langs').addEventListener('click',e=>{
+ const b = e.target.closest('button'); if(!b) return;
+ setLang(b.dataset.l);
+ try{history.replaceState(null,'','#'+b.dataset.l)}catch(err){}
+});
+addEventListener('hashchange',()=>{const h = location.hash.slice(1); if(T[h]&&h!==L) setLang(h)});
+
+$('amts').addEventListener('click',e=>{
+ const b = e.target.closest('button'); if(!b) return;
+ pick = +b.dataset.a; $('custom').value='';
+ for(const x of $('amts').children) x.setAttribute('aria-pressed', x===b);
+ beep(300+Math.min(pick,40)*15,.08);
+});
+$('custom').addEventListener('input',()=>{for(const x of $('amts').children) x.setAttribute('aria-pressed',false)});
+
+const rp = $('rp'), len = rp.getTotalLength(), car = $('car');
+function place(f){
+ const p = rp.getPointAtLength(f*len), q = rp.getPointAtLength(Math.min(len,f*len+1));
+ const ang = Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;
+ car.setAttribute('transform',`translate(${p.x} ${p.y-14}) rotate(${ang})`);
+}
+$('stops').innerHTML = [0,1,2,3,4].map(i=>{
+ const p = rp.getPointAtLength((i+1)/5.3*len);
+ return `<g><circle cx="${p.x}" cy="${p.y}" r="17" fill="var(--bg)" stroke="#111" stroke-width="4"/><text x="${p.x}" y="${p.y+7}" text-anchor="middle" fill="#111" style="font:18px Bungee,sans-serif">${i+1}</text></g>`;
+}).join('');
+
+// The car loops forever, so nobody can read the total from it.
+let shown = 0, speed = .0012, boost = 0;
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+function drive(){
+ if(still){place(.5);return}
+ const step = () => {shown = (shown+speed+boost)%1; boost *= .97; place(shown); requestAnimationFrame(step)};
+ requestAnimationFrame(step);
+}
+
+function render(){
+ const t = T[L];
+ $('gl').innerHTML = t.goals.map((g,i)=>`<div class="g"><div class="n">${i+1}</div><div><b>${esc(g[0])}</b><span>${esc(g[1])}</span></div></div>`).join('');
+ $('fd').innerHTML = feed.slice(0,12).map(x=>`<li><b>${esc(x.w||t.anon)}</b>${esc(t.fueled)}</li>`).join('');
+ $('box').classList.toggle('lock',!REVEAL);
+}
+
+let ac;
+function beep(f,d,type='square'){
+ try{
+  ac = ac || new (window.AudioContext||window.webkitAudioContext)();
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = type; o.frequency.value = f; g.gain.value = .08;
+  g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);
+  o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime+d);
+ }catch(e){}
+}
+const horn = () => {beep(392,.35,'sawtooth');setTimeout(()=>beep(330,.45,'sawtooth'),180)};
+
+const cv = $('cf'), cx = cv.getContext('2d');
+let bits = [];
+function confetti(n){
+ cv.width = innerWidth; cv.height = innerHeight;
+ const cols = ['#ff2d75','#ffd400','#111','#00b3ff','#fff'], start = !bits.length;
+ for(let i=0;i<n;i++) bits.push({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*18,vy:-Math.random()*16-4,r:Math.random()*7+4,c:cols[i%5],s:Math.random()*6,life:120});
+ if(start && !still) tick();
+ if(still) bits = [];
+}
+function tick(){
+ cx.clearRect(0,0,cv.width,cv.height);
+ bits = bits.filter(b=>b.life-->0);
+ for(const b of bits){b.vy+=.45;b.x+=b.vx;b.y+=b.vy;b.s+=.2;cx.fillStyle=b.c;cx.save();cx.translate(b.x,b.y);cx.rotate(b.s);cx.fillRect(-b.r/2,-b.r/4,b.r,b.r/2);cx.restore()}
+ if(bits.length) requestAnimationFrame(tick); else cx.clearRect(0,0,cv.width,cv.height);
+}
+function turbo(){
+ boost = .02; $('flame').setAttribute('opacity',1);
+ setTimeout(()=>$('flame').setAttribute('opacity',0),1500);
+ document.body.classList.remove('shake'); void document.body.offsetWidth; document.body.classList.add('shake');
+}
+
+$('go').addEventListener('click',()=>{
+ const t = T[L], c = parseFloat($('custom').value);
+ const a = c>0 ? Math.round(c*100)/100 : pick;
+ const who = $('nick').value.trim() || null;
+ total = Math.round((total+a)*100)/100;
+ feed.unshift({w:who}); save();
+ const [m,s] = t.shouts[Math.floor(Math.random()*t.shouts.length)];
+ $('msg').textContent = m; $('sub').textContent = `${s} (+${a} €)`;
+ horn(); turbo(); confetti(Math.min(200,90+a*4)); render();
+ if(PAY_URL){
+  const l = document.createElement('a'); l.href = PAY_URL+(PAY_URL.includes('?')?'&':'?')+'amount='+a; l.target='_blank'; l.rel='noopener';
+  l.textContent = t.pay; $('sub').append(' ', l);
+ }
+});
+$('horn').addEventListener('click',horn);
+$('turbo').addEventListener('click',()=>{turbo();beep(120,.6,'sawtooth');$('msg').textContent=T[L].turboMsg;$('sub').textContent=T[L].turboSub});
+
+setLang(L); drive();
+}
+</script>
+</body>
+</html>
